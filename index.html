@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   
+<title>ParaEmo: Phase-Switched Parameter Generation for Zero-Shot TTS with Text-Driven Emotional Expressiveness</title>
+<meta property="og:title" content="ParaEmo: Phase-Switched Parameter Generation for Zero-Shot TTS with Text-Driven Emotional Expressiveness">
+<!-- End Jekyll SEO tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#157878">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body data-new-gr-c-s-check-loaded="14.1023.0" data-gr-ext-installed="">
+    <section class="page-header">
+    <!-- <h1 class="project-name"></h1>
+    <h2 class="project-tagline"></h2> -->
+      
+      
+    </section>
+
+    <section class="main-content">
+      <h1 id=""><center> ParaEmo: Phase-Switched Parameter Generation for Zero-Shot TTS with Text-Driven Emotional Expressiveness</center></h1>
+      <!-- <h1 id=""><center> Evaluation </center></h1> -->
+      
+
+<!-- <center> <b>| Anonymous | </b> </center> -->
+<center> Anonymous submission to Interspeech 2026 </center>
+
+
+
+<h2 id="abstract">Abstract</h2>
+<p> Zero-shot text-to-speech (TTS) models can clone unseen speakers from reference speech, yet generating emotionally expressive speech consistent with text remains challenging. Existing methods are limited in expressiveness due to treating textual emotion as external conditioning and struggle with the trade-off between text-driven emotion and speaker emotion pattern preservation. To address these limitations, the proposed ParaEmo leverages a Parameter Generator to transform textual emotions into dynamic adaptation parameters. A three-stage parameter switching mechanism is introduced to partition and refine the model for reference speech modeling and text-driven emotional synthesis, respectively. Experiments on LibriTTS and EmoVoice-DB show that ParaEmo significantly improves text-driven emotional expressiveness while better preserving speaker-specific emotional patterns. </p>
+
+
+<a name="1"><h2>Model Architecture</h2></a>
+<div>
+  <br />
+  <p style="text-align: center">
+    <img src="pic/12.png" width="700" height="400"/>
+  </p>
+  <p>
+  <figcaption style="text-align:center;">
+    </font>
+    <font size=3>
+      Figure 1: Comparison between the previous and the proposed ParaEmo framework.  
+    </font>
+  </figcaption><br><br>
+  </p>
+
+  <br />
+  <p style="text-align: center">
+    <img src="pic/32.png" width="1100" height="400" />
+  </p>
+  <p>
+  <figcaption style="text-align:center;">
+    </font>
+    <font size=3>
+      Figure 2: Overview of the ParaEmo LLM architecture and the Three-phase Parameter Switching Mechanism.
+    </font>
+  </figcaption><br><br>
+  </p>
+
+  <br />
+  <p style="text-align: center">
+    <img src="pic/22.png" width="1400" height="400"/>
+  </p>
+  <p>
+  <figcaption style="text-align:center;">
+    </font>
+    <font size=3>
+      Figure 3: The architecture of (A)Parameter generator (B) LoRA generator.
+    </font>
+  </figcaption><br><br>
+  </p>
+
+  
+</div>
+
+
+<a name="2"><h2>Comparison Experiments</h2></a>
+<p>
+  Our work focuses on enhancing the text-driven emotional expressiveness.  <br>
+  Thus, we conduct comparative experiments of zero-shot TTS. <br>
+  (1) CosyVoice2 <br>
+  (2) CosyVoice3 <br>
+  (3) EmoVoice <br>
+  (4) Index-TTS2 <br>
+</p>
+
+
+<h3>Sample 1</h3>
+<p>Text: Your room smells like a wet dog! How can you stand it? </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>CosyVoice2</strong></th>
+      <th style="text-align: center"><strong>CosyVoice3</strong></th>
+      <th style="text-align: center"><strong>EmoVoice</strong></th>
+      <th style="text-align: center"><strong>Index-TTS2</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/disgusted.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/cosyvoice2.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/cosyvoice3.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/index-tts2.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+
+
+<h3>Sample 2</h3>
+<p>Text: Dark shadows flickered, making ordinary objects hideous </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>CosyVoice2</strong></th>
+      <th style="text-align: center"><strong>CosyVoice3</strong></th>
+      <th style="text-align: center"><strong>EmoVoice</strong></th>
+      <th style="text-align: center"><strong>Index-TTS2</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/fearful.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/cosyvoice2.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/cosyvoice3.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/index-tts2.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+
+
+
+<h3>Sample 3</h3>
+<p>Text: He was looking very bad-quite ghastly. </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>CosyVoice2</strong></th>
+      <th style="text-align: center"><strong>CosyVoice3</strong></th>
+      <th style="text-align: center"><strong>EmoVoice</strong></th>
+      <th style="text-align: center"><strong>Index-TTS2</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/sad.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/sad/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/sad/cosyvoice2.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/sad/cosyvoice3.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/sad/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/sad/index-tts2.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+
+<h3>Sample 4</h3>
+<p>Text: Wait, you're telling me the keys were in your pocket the whole time! </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>CosyVoice2</strong></th>
+      <th style="text-align: center"><strong>CosyVoice3</strong></th>
+      <th style="text-align: center"><strong>EmoVoice</strong></th>
+      <th style="text-align: center"><strong>Index-TTS2</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/surprised.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/cosyvoice2.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/cosyvoice3.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/index-tts2.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+
+
+<h3>Sample 5</h3>
+<p>Text: Really, Radie, you're quite mistaken </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>CosyVoice2</strong></th>
+      <th style="text-align: center"><strong>CosyVoice3</strong></th>
+      <th style="text-align: center"><strong>EmoVoice</strong></th>
+      <th style="text-align: center"><strong>Index-TTS2</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/angry.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/angry/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/angry/cosyvoice2.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/angry/cosyvoice3.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/angry/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/angry/index-tts2.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+
+<h3>Sample 6</h3>
+<p>Text: You did it! The painting is breathtaking, capturing sunlight on waves perfectly. </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>CosyVoice2</strong></th>
+      <th style="text-align: center"><strong>CosyVoice3</strong></th>
+      <th style="text-align: center"><strong>EmoVoice</strong></th>
+      <th style="text-align: center"><strong>Index-TTS2</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/happy.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/happy/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/happy/cosyvoice2.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/happy/cosyvoice3.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/happy/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/happy/index-tts2.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+
+<a name="3"><h2>Ablation Study</h2></a>
+<p>
+  To investigate the individual contributions of the parameter generator and the switching mechanism, we conduct ablation experiments:  <br>
+  (1) w/o generative: removing the generative LoRA <br>
+  (2) w/o selective: removing the selective LoRA. <br>
+  (3) w/o switch: discard the switching mechanism, <br>
+</p>
+
+<h3>Sample 1</h3>
+<p>Text: Your room smells like a wet dog! How can you stand it? </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>w/o generative</strong></th>
+      <th style="text-align: center"><strong>w/o selective</strong></th>
+      <th style="text-align: center"><strong>w/o switch</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/disgusted.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/choose.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/generate.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/disgusted/noswitch.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+<h3>Sample 2</h3>
+<p>Text: Dark shadows flickered, making ordinary objects hideous. </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>w/o generative</strong></th>
+      <th style="text-align: center"><strong>w/o selective</strong></th>
+      <th style="text-align: center"><strong>w/o switch</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/fearful.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/choose.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/generate.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/fearful/noswitch.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+
+<h3>Sample 3</h3>
+<p>Text: Wait, you're telling me the keys were in your pocket the whole time! </b></p>
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><strong>Groundtruth</strong></th>
+      <th style="text-align: center"><strong>Proposed</strong></th>
+      <th style="text-align: center"><strong>w/o generative</strong></th>
+      <th style="text-align: center"><strong>w/o selective</strong></th>
+      <th style="text-align: center"><strong>w/o switch</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><audio src="sample/true/surprised.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/paraemo.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/choose.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/generate.wav" controls="" preload=""></audio></td>
+      <td style="text-align: left"><audio src="sample/surprised/noswitch.wav" controls="" preload=""></audio></td>
+  </tbody>
+</table>
+<br>
+<br>
+      <footer class="site-footer">
+        <span class="site-footer-credits">This page was generated by <a href="https://pages.github.com/">GitHub Pages</a>.</span>
+      </footer>
+    </section>
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>
